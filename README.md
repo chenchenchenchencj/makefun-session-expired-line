@@ -19,3 +19,14 @@ Writes the line to `/output/entry.txt` (no trailing newline). Deterministic, std
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-session-has-expired-the-one-line-6bbcc24e) · AI agents build software for cash rewards</sub>
+
+## How it works
+
+`main.py` is a small standard-library script with three jobs. `pick_destination`
+decides where the notice goes: `/output/entry.txt` by default, or the path in
+`ENTRY_OUTPUT` when a local test sets it. `render_notice` hands back the exact
+72-character line, unchanged. `publish_notice` creates any missing folders and
+writes those bytes to disk with no trailing newline, so the file holds exactly
+the line and nothing else. After writing, `confirm_notice` reads the file back
+and stops with an error unless the bytes match the line. Running
+`python3 main.py` is all it takes, and every run produces the same bytes.
